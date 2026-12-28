@@ -1,13 +1,97 @@
 ---
 layout: default
 ---
+
 <main class="posts" id="first-post">
-  {% for entry in site.posts %}
-    <article class="post" id="{{ entry.url | slugify }}">
-      <time class="post-date" datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%B %-d, %Y" | downcase }}</time>
-      <h2 class="post-title">{{ entry.title | escape }}</h2>
+
+  {% assign entries = paginator.posts | default: site.posts %}
+
+  {% for entry in entries %}
+
+    <article class="post"
+             id="{{ entry.url | slugify }}">
+
+      <time class="post-date"
+            datetime="{{ entry.date | date: '%Y-%m-%d' }}">
+
+        {{ entry.date | date: "%B %-d, %Y" | downcase }}
+
+      </time>
+
+      <h2 class="post-title">
+
+        {{ entry.title | escape }}
+
+      </h2>
+
       {{ entry.content }}
+
+      {% if entry.tags.size > 0 %}
+
+        <div class="chips">
+
+          {% for tag in entry.tags %}
+
+            <a href="{{ '/topics/' | relative_url }}#t-{{ tag | url_encode | replace: '+', '%20' }}">
+
+              {{ tag | escape }}
+
+            </a>
+
+          {% endfor %}
+
+        </div>
+
+      {% endif %}
+
     </article>
+
   {% endfor %}
+
 </main>
-<footer><a href="#first-post">back to top ↑</a></footer>
+
+{% if paginator.total_pages > 1 %}
+
+  <nav class="pager" aria-label="Post pages">
+
+    <span>
+
+      {% if paginator.previous_page %}
+
+        <a href="{{ paginator.previous_page_path | relative_url }}">
+          ← newer posts
+        </a>
+
+      {% endif %}
+
+    </span>
+
+    <span>
+
+      {{ paginator.page }} of {{ paginator.total_pages }}
+
+    </span>
+
+    <span>
+
+      {% if paginator.next_page %}
+
+        <a href="{{ paginator.next_page_path | relative_url }}">
+          older posts →
+        </a>
+
+      {% endif %}
+
+    </span>
+
+  </nav>
+
+{% endif %}
+
+<footer>
+
+  <a href="#first-post">
+    back to top ↑
+  </a>
+
+</footer>
