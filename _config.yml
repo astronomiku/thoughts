@@ -12,3 +12,8 @@ defaults:
     values:
       layout: post
 exclude: [LICENSE.md]
+
+plugins:
+  - jekyll-paginate
+paginate: 10
+paginate_path: "/page:num/"
