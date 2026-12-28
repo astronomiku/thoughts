@@ -1,23 +1,189 @@
 <aside class="sidebar" id="top">
   <div class="container">
+
     <div class="sidebar-about">
-      <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-      <p>{{ site.author }}</p>
-    </div>
-    <nav class="sidebar-nav" aria-label="Archive">
-      {% for entry in site.posts %}
-        {% assign year = entry.date | date: "%Y" %}
-        {% if year != previous_year %}
-          {% unless forloop.first %}</details>{% endunless %}
-          <details {% if forloop.first %}open{% endif %}><summary>{{ year }}</summary>
-        {% endif %}
-        <a class="sidebar-nav-item" href="{% if page.layout != 'default' %}{{ '/' | relative_url }}{% endif %}#{{ entry.url | slugify }}">
-          <span>{{ entry.title | escape }}</span>
-          <small>{{ entry.date | date: "%b %d" | downcase }}</small>
+      <h1>
+        <a href="{{ '/' | relative_url }}">
+          {{ site.title | escape }}
         </a>
-        {% assign previous_year = year %}
+      </h1>
+
+      <p>{{ site.author | escape }}</p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Journal navigation">
+
+      <a class="all-link" href="{{ '/' | relative_url }}">
+        all posts
+      </a>
+
+      {% assign topics = site.tags %}
+
+      {% if topics.size > 0 %}
+
+        <details class="topics" open>
+
+          <summary>topics</summary>
+
+          <div class="chips">
+
+            {% for topic in topics %}
+
+              <a href="{{ '/topics/' | relative_url }}#t-{{ topic[0] | url_encode | replace: '+', '%20' }}">
+                {{ topic[0] | escape }}
+              </a>
+
+            {% endfor %}
+
+          </div>
+
+        </details>
+
+      {% endif %}
+
+      <div class="archive-label">archive</div>
+
+      {% assign last_year = '' %}
+      {% assign last_month = '' %}
+
+      {% for entry in site.posts %}
+
+        {% assign year = entry.date | date: "%Y" %}
+        {% assign month = entry.date | date: "%Y-%m" %}
+
+        {% if month != last_month %}
+
+          {% unless forloop.first %}
+            </details>
+          {% endunless %}
+
+          {% if year != last_year %}
+
+            {% unless forloop.first %}
+              </details>
+            {% endunless %}
+
+            <details class="year"
+              {% if forloop.first %}open{% endif %}>
+
+              <summary>{{ year }}</summary>
+
+          {% endif %}
+
+          <details class="month"
+            {% if forloop.first %}open{% endif %}>
+
+            <summary>
+              {{ entry.date | date: "%B" | downcase }}
+            </summary>
+
+        {% endif %}
+
+        <a class="sidebar-nav-item"
+           href="{{ entry.url | relative_url }}">
+
+          <span>{{ entry.title | escape }}</span>
+
+          <small>
+            {{ entry.date | date: "%d" }}
+          </small>
+
+        </a>
+
+        {% assign last_year = year %}
+        {% assign last_month = month %}
+
       {% endfor %}
-      {% if site.posts.size > 0 %}</details>{% endif %}
+
+      {% if site.posts.size > 0 %}
+          </details>
+        </details>
+      {% endif %}
+
     </nav>
+
   </div>
 </aside>
+
+<style>
+
+  .sidebar .month {
+    padding-left: .65rem;
+  }
+
+  .month summary {
+    border: 0;
+    padding: .2rem 0 .6rem;
+    letter-spacing: .02em;
+  }
+
+  .month .sidebar-nav-item {
+    font-size: .92rem;
+    padding-left: .5rem;
+  }
+
+  .all-link,
+  .archive-label {
+    display: block;
+    margin: 1rem 0 .55rem;
+    font: .82rem system-ui;
+  }
+
+  .sidebar .all-link {
+    color: #714930;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .65rem 0 1rem;
+  }
+
+  .chips a {
+    color: #69492e;
+    border: 1px solid #ddd4c9;
+    border-radius: 2em;
+    padding: .2em .7em;
+    font: .76rem/1.6 system-ui;
+    overflow-wrap: anywhere;
+  }
+
+  .chips a:hover,
+  .chips a:focus {
+    background: #efe9df;
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+    font: .85rem system-ui;
+    margin: 2rem 0;
+  }
+
+  .topic-group {
+    margin: 0 0 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .topic-group:target h2 {
+    text-decoration: underline;
+    text-decoration-color: #c6ab8c;
+  }
+
+  .topic-group a {
+    display: block;
+    padding: .6rem 0;
+    border-bottom: 1px solid #ebe6de;
+  }
+
+  .topic-group time {
+    display: block;
+    font: .75rem system-ui;
+    color: #726a60;
+  }
+
+</style>
