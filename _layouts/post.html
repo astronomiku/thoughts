@@ -1,9 +1,37 @@
 ---
 layout: default
 ---
+
 <article class="post">
-  <time class="post-date">{{ page.date | date: "%B %-d, %Y" | downcase }}</time>
-  <h2 class="post-title">{{ page.title | escape }}</h2>
+
+  <time class="post-date">
+    {{ page.date | date: "%B %-d, %Y" | downcase }}
+  </time>
+
+  <h2 class="post-title">
+    {{ page.title | escape }}
+  </h2>
+
   {{ content }}
+
+  {% if page.tags.size > 0 %}
+
+    <div class="chips">
+
+      {% for tag in page.tags %}
+
+        <a href="{{ '/topics/' | relative_url }}#t-{{ tag | url_encode | replace: '+', '%20' }}">
+          {{ tag | escape }}
+        </a>
+
+      {% endfor %}
+
+    </div>
+
+  {% endif %}
+
 </article>
-<a href="{{ '/' | relative_url }}">← all posts</a>
+
+<a href="{{ '/' | relative_url }}">
+  ← all posts
+</a>
