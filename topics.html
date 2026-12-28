@@ -1,0 +1,52 @@
+---
+layout: default
+title: topics
+permalink: /topics/
+---
+
+<main>
+
+  <h2 class="post-title">
+    topics
+  </h2>
+
+  {% assign topics = site.tags %}
+
+  {% for topic in topics %}
+
+    <section class="topic-group"
+             id="t-{{ topic[0] | escape }}">
+
+      <h2>
+        {{ topic[0] | escape }}
+      </h2>
+
+      {% for entry in topic[1] %}
+
+        <a href="{{ entry.url | relative_url }}">
+
+          <time>
+
+            {{ entry.date | date: "%B %-d, %Y" | downcase }}
+
+          </time>
+
+          {{ entry.title | escape }}
+
+        </a>
+
+      {% endfor %}
+
+    </section>
+
+  {% else %}
+
+    <p>No topics yet.</p>
+
+  {% endfor %}
+
+  <a href="{{ '/' | relative_url }}">
+    ← all posts
+  </a>
+
+</main>
