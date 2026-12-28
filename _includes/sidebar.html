@@ -1,0 +1,23 @@
+<aside class="sidebar" id="top">
+  <div class="container">
+    <div class="sidebar-about">
+      <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+      <p>{{ site.author }}</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="Archive">
+      {% for entry in site.posts %}
+        {% assign year = entry.date | date: "%Y" %}
+        {% if year != previous_year %}
+          {% unless forloop.first %}</details>{% endunless %}
+          <details {% if forloop.first %}open{% endif %}><summary>{{ year }}</summary>
+        {% endif %}
+        <a class="sidebar-nav-item" href="{% if page.layout != 'default' %}{{ '/' | relative_url }}{% endif %}#{{ entry.url | slugify }}">
+          <span>{{ entry.title | escape }}</span>
+          <small>{{ entry.date | date: "%b %d" | downcase }}</small>
+        </a>
+        {% assign previous_year = year %}
+      {% endfor %}
+      {% if site.posts.size > 0 %}</details>{% endif %}
+    </nav>
+  </div>
+</aside>

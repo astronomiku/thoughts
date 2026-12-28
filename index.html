@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main class="posts" id="first-post">
+  {% for entry in site.posts %}
+    <article class="post" id="{{ entry.url | slugify }}">
+      <time class="post-date" datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%B %-d, %Y" | downcase }}</time>
+      <h2 class="post-title">{{ entry.title | escape }}</h2>
+      {{ entry.content }}
+    </article>
+  {% endfor %}
+</main>
+<footer><a href="#first-post">back to top ↑</a></footer>

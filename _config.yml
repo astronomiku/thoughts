@@ -1,0 +1,14 @@
+title: thoughts
+author: Michiko Yamamoto
+timezone: Asia/Manila
+markdown: kramdown
+kramdown:
+  hard_wrap: true
+permalink: /:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude: [LICENSE.md]

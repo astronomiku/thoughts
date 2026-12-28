@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="post">
+  <time class="post-date">{{ page.date | date: "%B %-d, %Y" | downcase }}</time>
+  <h2 class="post-title">{{ page.title | escape }}</h2>
+  {{ content }}
+</article>
+<a href="{{ '/' | relative_url }}">← all posts</a>
